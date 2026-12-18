@@ -9,6 +9,6 @@ Record meaningful changes under Unreleased in the same PR. Move them to a dated 
 - Defined the offline, one-spot, bodyweight-only brief and a sample ten-card session.
 - Set up the [Notion workspace](https://app.notion.com/p/43af16f2d24481478cdcc833948396df), research notes, trial plan and delivery board.
 - Scoped [issue #1](https://github.com/SamuelLeeman/NOMAD/issues/1) to a fixed self-paced prototype. The timed paper study remains optional.
-- Added contributor instructions, a shared handover and pull request checklist.
+- Added contributor instructions, Notion work-card checkpoints and pull request checklist.
 
 No app release yet.
