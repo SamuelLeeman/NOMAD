@@ -12,6 +12,7 @@ with sync_playwright() as pw:
         p.locator(f'[data-action="{action}"]').first.click()
     def settled():
         p.wait_for_selector('.solid:not(.moving)')
+    p.locator('[data-workout=demo]').click()
     click('start')
     settled()
     p.screenshot(path='tests/front.png')
@@ -36,7 +37,7 @@ with sync_playwright() as pw:
                 document.querySelector('[data-action="'+name+'"]').click()
         }""", actions)
     def results():
-        return p.evaluate("JSON.parse(localStorage['nomad.v1']).active")
+        return p.evaluate("JSON.parse(localStorage['nomad.v2']).active?.results.map(r=>r.actual) ?? null")
 
     burst('done','done','skip')
     assert results() == [9]
@@ -71,7 +72,7 @@ with sync_playwright() as pw:
     for _ in range(10):
         p.wait_for_timeout(415)
         burst("done")
-    assert p.evaluate("JSON.parse(localStorage['nomad.v1']).history.length") == 2
+    assert p.evaluate("JSON.parse(localStorage['nomad.v2']).history.length") == 2
     assert "10 completed" in p.content()
     for failure in ('model','webgl'):
         p=b.new_page()
@@ -81,6 +82,7 @@ with sync_playwright() as pw:
             p.add_init_script('HTMLCanvasElement.prototype.getContext=()=>null')
         with p.expect_console_message(predicate=lambda m:'flat Nomad' in m.text,timeout=5000):
             p.goto('http://localhost:3000')
+        p.locator('[data-workout=demo]').click()
         burst('start','technique','resume','done')
         assert results()==[8] and not p.locator('canvas').count()
     assert not errors, errors
