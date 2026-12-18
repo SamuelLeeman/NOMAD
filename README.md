@@ -10,7 +10,17 @@
 
 Your personal workout in your pocket. One spot, no gym, no signal.
 
-**Planning and research only.** No software built or technology chosen. Development belongs in a separate Codex chat when Samuel is ready.
+## Try the browser preview
+
+Open [preview/index.html](preview/index.html) from a local checkout in your browser. For consistent local storage, run this from the repository root and visit http://localhost:3000 in the same browser profile each time.
+
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1 --directory preview
+```
+
+Start the self-paced ten-card deck. Edit reps before Done. Refresh pauses an unfinished session. History → Reset demo data clears finished sessions. Storage is specific to this browser and origin. File URLs and private browsing can limit persistence.
+
+For the optional browser test, with Python Playwright and /usr/bin/chromium available, run `python3 tests/browser.py` against that server. It uses synthetic results and refreshes screenshots under tests/.
 
 [Research and sources](RESEARCH.md) · [Paper trial](DECK.md) · [Notion](https://app.notion.com/p/43af16f2d24481478cdcc833948396df)
 
@@ -18,6 +28,3 @@ Your personal workout in your pocket. One spot, no gym, no signal.
 Set level and days once. Choose time today. Accept a suggested full-body deck. Each custom card gives one action. Flip for technique, tap Done to log and reveal the next. Finish with an effort check. History shapes the next session.
 
 Plan the workload before shuffling. Keep card unlocks separate from physical progression. Explore Blender artwork, special editions and optional Shakedowns once the training format is understood.
-
-## Opening prompt for the development chat
-> Work in SamuelLeeman/NOMAD. Implement GitHub issue #1 only. Read START_HERE.md and DECK.md. Inspect main, branches and open PRs first. Use a feature branch. Show an interactive browser preview without installation. Test mobile and desktop layouts, refresh after three cards, resume on four and check saved history. Open a draft PR with screenshots, tests and limitations. Do not merge or deploy.

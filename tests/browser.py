@@ -1,0 +1,57 @@
+"""Run against a local Nomad server with an isolated Chromium profile."""
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path='/usr/bin/chromium')
+    p = browser.new_page(reduced_motion='reduce')
+    p.set_default_timeout(2500)
+    p.on('dialog', lambda d: d.accept())
+    p.goto('http://localhost:3000')
+    def check():
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    def tap(action):
+        p.wait_for_timeout(430)
+        p.locator(f'[data-action="{action}"]').first.click()
+        check()
+    for size, name in [((1280,900),'desktop'), ((360,800),'mobile')]:
+        p.set_viewport_size(dict(zip(('width','height'), size)))
+        check()
+        p.screenshot(path=f'tests/{name}.png', full_page=True)
+    p.keyboard.press('Tab')
+    assert p.evaluate("getComputedStyle(document.activeElement).outlineStyle == 'solid'")
+    p.keyboard.press('Tab')
+    p.keyboard.press('Enter')
+    p.locator('input').fill('7')
+    tap('technique')
+    tap('resume')
+    assert p.locator('input').input_value() == '7'
+    p.locator('[data-action=done]').dblclick()
+    assert 'Card 2 of' in p.content()
+    tap('skip')
+    tap('undo')
+    tap('done')
+    tap('done')
+    p.reload()
+    assert 'Paused' in p.content() and 'Card 4 of' in p.content()
+    tap('resume')
+    p.screenshot(path='tests/card.png', full_page=True)
+    p.evaluate("document.documentElement.style.fontSize='200%'")
+    tap('pause')
+    tap('resume')
+    for movement in ['Prone W','Dead bug','Knee press-up','Squat','Prone W','Glute bridge','Dead bug']:
+        assert p.locator('h1').text_content() == movement
+        tap('skip' if movement=='Squat' else 'done')
+    assert '9 completed · 1 skipped · 0 unattempted' in p.content()
+    tap('home')
+    tap('start')
+    tap('finish')
+    tap('history')
+    assert p.locator('details').count()==2 and '10 unattempted' in p.content()
+    assert 'Squat — 7 reps' in p.content()
+    tap('reset')
+    assert 'No sessions yet' in p.content()
+    p.evaluate("() => { Storage.prototype.setItem=()=>{throw Error()} }")
+    tap('home')
+    assert p.locator('aside').is_visible()
+    browser.close()
+    print('PASS')
