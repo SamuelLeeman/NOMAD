@@ -1,5 +1,7 @@
 # NOMAD | A training programme you can deal
 
+[First build · GitHub #1](https://github.com/SamuelLeeman/NOMAD/issues/1) · [Codex handover](https://app.notion.com/p/43af16f2d24481e5a02dc7e53bbb7334?pvs=204) · [Manifesto](https://app.notion.com/p/43af16f2d2448156bc1ed349767ab7c5?pvs=204)
+
 **Research and product proposal · 18 December 2026 · Samuel's review copy**  
 Planning only. No field results, approved training prescriptions, platform choice or app build. [Project home](https://app.notion.com/p/43af16f2d24481478cdcc833948396df) · [AI handover](START_HERE.md)
 
@@ -132,7 +134,7 @@ Start with rough kraft cardboard, stamped numerals and a functional reverse. Ren
 
 Possible original editions: **The Yard** uses scratchy prison sketchbook art and controlled presses. **The Corner** uses boxing rounds, defensive slips and compact shadowboxing. Treat Bronson and Tyson as historical inspirations, avoid invented endorsements or claims about exact routines. Each edition needs a distinct training purpose.
 
-## 7. Four-week validation before development
+## 7. Four-week field validation alongside prototyping
 
 Two sessions a week, with recovery between. Use paper or offline notes. Record exercise variants, actual time, clean reps, effort, unwanted interruptions, next-day limitations and “Would I choose this again?” on a 1–5 scale.
 
@@ -145,6 +147,6 @@ Two sessions a week, with recovery between. Use paper or offline notes. Record e
 
 Proposed release checks: at least six of eight sessions within two minutes of target without cutting needed rest, zero forced unsafe transitions, every instruction understandable from the card, and the ability to explain the next prescription. A personal pilot tests usability. It cannot establish hypertrophy, beginner suitability or universal safety. Test with consenting beginners separately before labelling a programme beginner-validated.
 
-**First Codex chat:** inspect the repository, this proposal, field notes and Notion. Separate Samuel’s decisions from suggestions. Discuss one offline session, one illustrated reverse, pause/resume, correction and history before selecting a platform. Test cold launch in flight mode, lock-screen recovery, no duplicate logs and large text. Defer social features, cloud accounts, AI generation, full art production and special editions.
+**First Codex chat** — Work in SamuelLeeman/NOMAD. Implement GitHub issue #1 only. Read START_HERE.md, the issue and the linked Notion manifesto. Inspect main and open PRs first. Use a feature branch, test the offline workout loop and open a draft PR with evidence. Document any real-phone checks still needed. Do not merge or deploy.
 
 **Decision still needed:** whether to retain the military names in the interface. My recommendation is Train now and Plan a trip on the home screen, with Mission and Campaign used in artwork and summaries.
