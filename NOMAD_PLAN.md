@@ -1,9 +1,9 @@
 # NOMAD | A training programme you can deal
 
-[First build · GitHub #1](https://github.com/SamuelLeeman/NOMAD/issues/1) · [Codex handover](https://app.notion.com/p/43af16f2d24481e5a02dc7e53bbb7334?pvs=204) · [Manifesto](https://app.notion.com/p/43af16f2d2448156bc1ed349767ab7c5?pvs=204)
+[First build · GitHub #1](https://github.com/SamuelLeeman/NOMAD/issues/1) · [Codex launch prompt](https://app.notion.com/p/43af16f2d24481e5a02dc7e53bbb7334?pvs=204) · [Manifesto](https://app.notion.com/p/43af16f2d2448156bc1ed349767ab7c5?pvs=204)
 
 **Research and product proposal · 18 December 2026 · Samuel's review copy**  
-Planning only. No field results, approved training prescriptions, platform choice or app build. [Project home](https://app.notion.com/p/43af16f2d24481478cdcc833948396df) · [AI handover](START_HERE.md)
+Planning only. No field results, approved training prescriptions, platform choice or app build. [Project home](https://app.notion.com/p/43af16f2d24481478cdcc833948396df) · [Repository guide](START_HERE.md)
 
 ## 1. The decision
 
@@ -147,6 +147,6 @@ Two sessions a week, with recovery between. Use paper or offline notes. Record e
 
 Proposed release checks: at least six of eight sessions within two minutes of target without cutting needed rest, zero forced unsafe transitions, every instruction understandable from the card, and the ability to explain the next prescription. A personal pilot tests usability. It cannot establish hypertrophy, beginner suitability or universal safety. Test with consenting beginners separately before labelling a programme beginner-validated.
 
-**First Codex chat** — Work in SamuelLeeman/NOMAD. Implement GitHub issue #1 only. Read START_HERE.md, the issue and the linked Notion manifesto. Inspect main and open PRs first. Use a feature branch, test the offline workout loop and open a draft PR with evidence. Document any real-phone checks still needed. Do not merge or deploy.
+**First Codex chat** — Work in SamuelLeeman/NOMAD. Implement GitHub issue #1 only. Read START_HERE.md and DECK.md. Inspect main, branches and open PRs first. Use a feature branch. Show an interactive browser preview without installation. Test mobile and desktop layouts, refresh after three cards, resume on four and check saved history. Open a draft PR with screenshots, tests and limitations. Do not merge or deploy.
 
 **Decision still needed:** whether to retain the military names in the interface. My recommendation is Train now and Plan a trip on the home screen, with Mission and Campaign used in artwork and summaries.
