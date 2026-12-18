@@ -4,6 +4,8 @@ Record meaningful changes under Unreleased in the same PR. Move them to a dated 
 
 ## Unreleased
 
+- Added [field workouts A and B](https://github.com/SamuelLeeman/NOMAD/issues/5), seven shared exercises and editable reps or seconds on the existing cards. Added variation logging, session snapshots and import of earlier demo sessions. The ten-card demo remains selectable.
+
 - Added the [Level 1 cardboard deck](https://github.com/SamuelLeeman/NOMAD/issues/3) with a Blender model, animated deal, flip and discard, reduced motion, a flat fallback and a standalone HTML export.
 
 - Added the [#1 browser preview](https://github.com/SamuelLeeman/NOMAD/issues/1) with ten self-paced cards, technique, editable reps, undo, skip, pause, early finish, refresh recovery and local history.

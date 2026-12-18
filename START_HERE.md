@@ -12,7 +12,7 @@ Samuel is designing a personal mobile training system for trips with no gym or p
 
 1. Read [the overview](README.md), [pilot](DECK.md) and [evidence](RESEARCH.md).
 2. Inspect the current tree, branches, issues and open PRs before coding. Preserve unrelated work. Use one small branch per change. Record progress on the issue or PR.
-3. Implement issue #1 when asked in the development chat. Use DECK.md for the five movement descriptions and ten-card order only. Start self-paced, without the trial clock. Paper trials can run alongside the prototype. The issue defines acceptance. Keep later features out of this PR.
+3. See [preview setup](README.md#try-the-browser-preview), [field sessions #5](https://github.com/SamuelLeeman/NOMAD/issues/5) and [training science](https://app.notion.com/p/43af16f2d244814e8deee6f5f9e0184f). DECK.md describes the original demo.
 
 ## Fixed intent
 One spot, bodyweight only, custom cards, technique on reverse, history and tailored progression. In the eventual mobile app, all instructions, sounds, timers, history and session generation must work in flight mode. Keep personal logs on device and out of Git.

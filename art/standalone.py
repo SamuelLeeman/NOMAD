@@ -4,6 +4,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / 'preview'
 html = (root/'index.html').read_text()
+html = html.replace('<script src="training.js"></script>', "<script>" + (root/"training.js").read_text() + "</script>")
 css = (root/'deck.css').read_text()
 js = (root/'deck.min.js').read_text().replace('</script', r'<\/script')
 license_text = (root/'THREE-LICENSE.txt').read_text()

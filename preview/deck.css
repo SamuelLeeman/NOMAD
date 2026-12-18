@@ -21,3 +21,11 @@ progress::-webkit-progress-value{background:#933c1b}
 .board + .row{margin-top:25px}
 .board.moving{background:#aa7d4e;box-shadow:0 3px #946339,0 6px #dbb67f,0 8px #795330,0 11px #c7a470,0 13px #69472c,0 20px 25px #04150fb3}
 .ghost input{opacity:1;color:inherit}
+.choices{display:flex;gap:4px;flex-wrap:wrap;margin:16px 0 12px}
+.choices button{flex:auto;padding:7px;font-size:.92rem;border-radius:6px}
+.choices [aria-pressed=true]{background:#20392f;color:#fff6df;border-color:#20392f}
+.variation{display:flex;align-items:center;gap:12px;cursor:pointer}
+.variation input{width:22px;height:22px;min-height:0;flex:none;accent-color:#20392f}
+.ink p+p{margin-top:10px}
+.dose label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dose label span{flex:1;min-width:min(8ch,100%);text-wrap:balance}

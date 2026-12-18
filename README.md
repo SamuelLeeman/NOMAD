@@ -18,7 +18,11 @@ For the 3D deck, run this from the repository root and visit http://localhost:30
 python3 -m http.server 3000 --bind 127.0.0.1 --directory preview
 ```
 
-Start the self-paced ten-card deck. Edit reps before Done. Refresh pauses an unfinished session. History → Reset demo data clears finished sessions. Storage is specific to this browser and origin. File URLs and private browsing can limit persistence.
+Choose **A · Press first**, **B · Legs first** or the original ten-card **Demo**. A and B are experimental, self-paced sessions estimated at 20 minutes. Do the opening pair twice, the support pair twice, then skip the optional trunk card if short on time. Rest as needed.
+
+Edit the number before Done. For each-side work, use the same number on each side and log once. Time side planks yourself. Technique shows instructions and a checkbox to record the easier option. Turning a card never logs work. Undo reopens the previous card during a session.
+
+Refresh pauses an unfinished session. History → Reset workout history clears saved results, including imported demo history. Storage is specific to this browser and origin. File URLs and private browsing can limit persistence.
 
 For the optional browser test, with Python Playwright and /usr/bin/chromium available, run `python3 tests/browser.py` against that server. It uses synthetic results and refreshes screenshots under tests/.
 
@@ -26,7 +30,7 @@ For the optional browser test, with Python Playwright and /usr/bin/chromium avai
 
 ### Level 1 cardboard deck
 
-Start deals the first card. Technique turns it over and Back to reps restores the front. The artwork uses a single Blender mesh and embedded kraft texture. The Nomad stamp, controls and text are HTML and SVG. Reduced motion changes faces instantly. If WebGL or the model is unavailable, the workout uses a flat card.
+Start deals the first card. Technique turns it over and Back to reps or seconds restores the front. The artwork uses a single Blender mesh and embedded kraft texture. The Nomad stamp, controls and text are HTML and SVG. Reduced motion changes faces instantly. If WebGL or the model is unavailable, the workout uses a flat card.
 
 Opening preview/index.html directly can block asset loading. To package the same preview with all assets embedded, run `python3 art/standalone.py > Nomad.html` and open Nomad.html in a browser.
 
@@ -45,6 +49,17 @@ sh art/build.sh
 The model uses XY for the card surface and Z for thickness. The exporter preserves these axes for the orthographic camera. See [Three.js licence](preview/THREE-LICENSE.txt).
 
 With the local server running, install Python Playwright and Pillow and make Chromium available at /usr/bin/chromium. Run `python3 tests/browser.py` and `python3 tests/motion.py`. The latter uses software WebGL, checks both rendered surfaces, interrupts transitions, tests reduced motion and simulates unavailable assets and WebGL. Repeat on a phone to assess touch response and frame pacing.
+
+### Training data and recovery
+
+[Issue #5](https://github.com/SamuelLeeman/NOMAD/issues/5) follows the [field sessions](https://app.notion.com/p/43af16f2d24481a2b5bef755966da667) and [movement notes](https://app.notion.com/p/43af16f2d244811a913ff30f401660f1). No automatic timer or progression is applied.
+
+- In [training.js](preview/training.js), exercise IDs identify instructions, family, unit, side handling, limitations and easier options. Squat and knee press-up are compatibility records for Demo only.
+- Templates own ranges and repeated blocks. The resolver validates units and doses and expands passes into distinct ordered positions. To add a workout, add a template referencing movement IDs. The picker and card count come from the templates.
+- A session stores its resolved plan, current draft and ordered results together under `nomad.v2`. The result count determines the next card. Each result links a position to the variant and actual amount, with null for a skip. History keeps the plan as played. Keep IDs stable when editing the library.
+- On first load without v2, the preview imports active and finished `nomad.v1` demo records. The old key stays untouched until reset. Use one tab at a time. Sessions stay on this browser profile.
+
+Run `node tests/training.js` for template validation and `python3 tests/field.py` against the running preview for A/B, saved edits, migration and synthetic screenshots. Browser prerequisites are above.
 
 ## Proposed experience
 Set level and days once. Choose time today. Accept a suggested full-body deck. Each custom card gives one action. Flip for technique, tap Done to log and reveal the next. Finish with an effort check. History shapes the next session.

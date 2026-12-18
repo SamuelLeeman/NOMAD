@@ -52,68 +52,101 @@ summary{cursor:pointer}
 <use href="#fir" x="24" y="54"/><use href="#fir" x="48" y="68"/><use href="#fir" x="345" y="57"/><use href="#fir" x="373" y="41"/>
 </svg>
 </template>
+<script src="training.js"></script>
 <script>
-const moves=[
- ['Squat',8,'Feet comfortable, sit down between hips, knees track toes. Stand tall.','Reduce depth'],
- ['Knee press-up',5,'Hands just outside shoulders. Keep knees, hips and head aligned. Lower chest under control, then press away.','Shorter-range knee press'],
- ['Glute bridge',8,'Lie on back with knees bent. Push through feet, lift hips without arching, lower slowly.','Smaller lift'],
- ['Prone W',6,'Face down, arms in a W. Keep neck long. Gently lift elbows, pause, lower.','Keep arms supported'],
- ['Dead bug',4,'Lie on back, knees over hips. Lower opposite arm and heel, keep trunk still, return and alternate.','Heel taps only']
-]
-const deck=[0,1,2,3,4,1,0,3,2,4].map(i=>moves[i])
 const main=document.querySelector('main'), nav=document.querySelector('#nav')
-const key='nomad.v1'
+const key='nomad.v2'
 let data={history:[],active:null}
 function warn(){
  document.querySelector('aside').textContent='Local saving unavailable. Changes may be lost on refresh.'
 }
-try{data=JSON.parse(localStorage.getItem(key)) ?? data}catch{warn()}
 function save(){
  try{localStorage.setItem(key,JSON.stringify(data))}catch{warn()}
 }
-let page=data.active?'paused':'home', edited, guard=0
+try{
+ const saved=localStorage.getItem(key)
+ const legacy=localStorage.getItem('nomad.v1')
+ if(saved) data=JSON.parse(saved)
+ else if(legacy){
+   data=Training.migrate(JSON.parse(legacy))
+   save()
+ }
+}catch{warn()}
+
+let page=data.active?'paused':'home', selected=data.active?.plan.id ?? 'A', guard=0
 const button=(action,label,style='')=>`<button data-action="${action}" class="${style}">${label}</button>`
 const primary=(action,label)=>button(action,label,'primary')
-const label=i=>deck[i][0]+(deck[i][0]==='Dead bug'?' (per side)':'')
-function summary({results,date}){
- const done=results.filter(Boolean).length
- return `<p>${new Date(date).toLocaleString()}</p><b>${done} completed · ${results.length-done} skipped · ${10-results.length} unattempted</b>
- <details><summary>Review cards</summary><ol>${results.map((n,i)=>`<li>${label(i)} — ${n===null?'Skipped':Number(n)+' reps'}</li>`).join('')}</ol></details>`
+// Saved snapshots contain display text. Only insert it as escaped text.
+function text(value){
+ const span=document.createElement('span')
+ span.textContent=value
+ return span.innerHTML
+}
+const units=card=>text(card.unit)+(card.eachSide?' each side':'')
+function summary({plan,results,date}){
+ const done=results.filter(r=>r.actual!==null).length
+ const rows=results.map((r,i)=>{
+   const card=plan.cards[i]
+   const variant=r.variant==='easier'?' ('+text(card.easier)+')':''
+   const dose=r.actual===null?'Skipped':Number(r.actual)+' '+units(card)
+   return `<li>${text(card.name)}${variant} — ${dose}</li>`
+ })
+ return `<hr><b>${text(plan.title)}</b><p>${new Date(date).toLocaleString()}</p>
+ ${done} completed · ${results.length-done} skipped · ${plan.cards.length-results.length} unattempted
+ <details><summary>Review cards</summary><ol>${rows.join('')}</ol></details>`
+}
+function home(){
+ const template=Training.templates[selected]
+ const demo=selected==='demo'
+ const choices=Object.values(Training.templates).map(({id,title})=>
+   `<button data-workout="${id}" aria-pressed="${id===selected}">${title}</button>`).join('')
+ return `<article><small class="row"><span>${demo?'Field deck / 01':'Field trial / '+selected}</span>≈ ${template.minutes} min</small>
+ <h1>Full body</h1>
+ <div class="choices" role="group" aria-label="Choose workout">${choices}</div>
+ <b>${Training.resolve(template).cards.length} cards · Self-paced</b>
+ ${document.querySelector('template').innerHTML}
+ <p><b>Warm up for ${demo?2:3} minutes</b><br>March in place, practise squats and rehearse the first moves. Rest as needed. Stop if anything hurts.</p>
+ <hr>Prone W trains shoulder control. This deck has no loaded pull.</article>
+ ${primary('start','Start workout →')}<div class="center muted">One spot · No equipment</div>`
+}
+function workout({plan,results,draft}){
+ const i=results.length, total=plan.cards.length
+ const card=plan.cards[i]
+ const name=text(card.name)
+ const position=`Card ${i+1} of ${total}`
+ const easier=draft.variant==='easier'
+ const identity=text(plan.title)
+ if(page==='paused'){
+   return `<article><small>${identity} · ${position}</small><h1>Paused</h1>Take a rest. Up next — ${name}</article>${primary('resume','Resume workout')}${button('finish','Finish early','link')}`
+ }
+ const back=page==='technique'
+ const technique=`<div><p>${text(card.technique)} ${text(card.limitation)}</p>
+   ${card.eachSide?'<p>Start with your weaker side and match it on the other.</p>':''}
+   <hr><label class="variation"><input type="checkbox" ${easier?'checked':''}>
+   <span><b>Use easier option</b><br>${text(card.easier)}</span></label></div>`
+ const front=`<div class="dose"><label><input type="number" inputmode="numeric" required min="1" max="999" value="${Number(draft.amount??card.target)}"> <span>${units(card)}</span></label></div>`
+ return `<article class="board ${back?'reverse':''}"><div class="ink">
+ <div><small class="row"><span>${position}</span>${plan.id==='demo'?'':text(plan.id)+' · '}${text(card.phase)}</small>
+ <progress aria-label="Cards logged" max="${total}" value="${i}"></progress></div>
+ <div><h1>${name}</h1>${card.family==='shoulder control'?'<small>Shoulder control</small>':''}
+ ${!back&&easier?'<b>'+text(card.easier)+'</b>':''}</div>
+ ${back?technique:front}
+ <div class="row"><span class="stamp"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M0 27 15 2l7 12 5-8 13 21h-7l-6-10-6 10h-7l5-8-4-6-8 14Z"/></svg>NOMAD</span>
+ ${button(back?'resume':'technique',back?'↶ Back to '+text(card.unit):'↻ Technique')}</div></div></article>
+ ${back?'':primary('done',i===total-1?'Done & finish ✓':'Done ✓')}
+ <div class="row">${i?button('undo','Undo','link'):''}${button('finish','Finish early','link')}${back?'':button('skip',i===total-1?'Skip & finish':'Skip','link')}</div>`
 }
 function render(focus=true, action){
  const old=main.querySelector(".board")
  const {active,history}=data
  nav.innerHTML=active?button(page==='paused'?'resume':'pause',page==='paused'?'Resume':'Pause'):button(page==='history'?'home':'history',page==='history'?'Back':'History')
- if(page==='home'){
- main.innerHTML=`<article><small class="row"><span>Field deck / 01</span>≈ 15 min</small>
- <h1>Full body</h1><b>10 cards · 2 rounds · Self-paced</b>
- ${document.querySelector('template').innerHTML}
- <p><b>Warm up for 2 minutes</b><br>March in place, practise squats and try easy presses. Rest whenever you need to. Stop if anything hurts.</p>
- <hr>Prone W trains shoulder control. This deck has no loaded pull.</article>
- ${primary('start','Start workout →')}<div class="center muted">One spot · No equipment</div>`
- }else if(page==='history'||page==='finished'){
- main.innerHTML=`<article><small>On this browser</small><h1>${page==='history'?'History':'Finished'}</h1>
- ${history.slice(0,page==='history'?history.length:1).map(summary).join('<hr>')||'No sessions yet.'}</article>
- ${page==='finished'?primary('home','Back to start'):button('reset','Reset demo data','link')}`
- }else{
- const i=active.length
- const [name,target,cue,easier]=deck[i]
- const position=`Card ${i+1} of 10`
- if(page==='paused'){
- main.innerHTML=`<article><small>${position}</small><h1>Paused</h1>Take a rest. Up next — ${name}</article>${primary('resume','Resume workout')}${button('finish','Finish early','link')}`
- }else{
- const back=page==='technique'
- main.innerHTML=`<article class="board ${back?'reverse':''}"><div class="ink">
- <div><small class="row"><span>${position}</span>Round ${i<5?1:2} / 2</small>
- <progress aria-label="Cards logged" max="10" value="${i}"></progress></div>
- <h1>${name}</h1>
- ${back?`<div><p>${cue}</p><hr><p><b>Easier option</b><br>${easier}</p></div>`:
- `<div class="dose"><label><input type="number" inputmode="numeric" required min="1" max="999" value="${Number(edited??target)}"> reps${name==='Dead bug'?' per side':''}</label></div>`}
- <div class="row"><span class="stamp"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M0 27 15 2l7 12 5-8 13 21h-7l-6-10-6 10h-7l5-8-4-6-8 14Z"/></svg>NOMAD</span>
- ${button(back?'resume':'technique',back?'↶ Back to reps':'↻ Technique')}</div></div></article>
- ${back?'':primary('done',i===9?'Done & finish ✓':'Done ✓')}
- <div class="row">${i?button('undo','Undo','link'):''}${button('finish','Finish early','link')}${back?'':button('skip',i===9?'Skip & finish':'Skip','link')}</div>`
- }
+ if(active) main.innerHTML=workout(active)
+ else if(page==='home') main.innerHTML=home()
+ else {
+   const finished=page==='finished'
+   main.innerHTML=`<article><small>On this browser</small><h1>${finished?'Finished':'History'}</h1>
+   ${history.slice(0,finished?1:history.length).map(summary).join('')||'No sessions yet.'}</article>
+   ${finished?primary('home','Back to start'):button('reset','Reset workout history','link')}`
  }
  window.showCard?.(old, action)
  if(focus){
@@ -124,38 +157,52 @@ function render(focus=true, action){
  }
 }
 function finish(){
- data.history.unshift({date:Date.now(),results:data.active})
+ const {plan,results}=data.active
+ data.history.unshift({date:Date.now(),plan,results})
  data.active=null
  page='finished'
 }
+main.addEventListener('input',({target})=>{
+ if(!data.active || !target.matches('.ink:not(.ghost) input'))return
+ const draft=data.active.draft
+ if(target.type==='checkbox') draft.variant=target.checked?'easier':'standard'
+ else draft.amount=target.validity.valid?target.valueAsNumber:undefined
+ save()
+})
 document.addEventListener('click',event=>{
+ if(event.target.dataset.workout){
+   selected=event.target.dataset.workout
+   render(false)
+   main.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+   return
+ }
  const action=event.target.dataset.action
  if(!action||event.detail>1)return
- const input=main.querySelector(".ink:not(.ghost) input")
- if(input)edited=input.value || undefined
+ const input=main.querySelector(".ink:not(.ghost) input[type=number]")
  const now=performance.now()
  if(['done','skip'].includes(action)){
  if(now<guard)return
  guard=now+400
  }
  switch(action){
- case 'start':data.active=[];edited=undefined;page='card';break
+ case 'start':data.active=Training.start(selected);guard=0;page='card';break
  case 'pause':page='paused';break
  case 'resume':page='card';break
- case 'undo':edited=data.active.pop()??undefined;page='card';break
+ case 'undo':Training.undo(data.active);guard=0;page='card';break
  case 'done':
  case 'skip':
  if(action==='done'&&!input.reportValidity())return
- data.active.push(action==='skip'?null:Number(edited))
- edited=undefined
- if(data.active.length===10)finish()
+ Training.record(data.active,action==='skip')
+ if(data.active.results.length===data.active.plan.cards.length)finish()
  break
  case 'finish':
  if(!confirm('Finish now? Remaining cards will count as unattempted.'))return
  finish();break
  case 'reset':
  if(!confirm('Erase all Nomad sessions in this browser?'))return
- data.history=[];break
+ data.history=[]
+ try{localStorage.removeItem('nomad.v1')}catch{warn()}
+ break
  default:page=action
  }
  save()
