@@ -1,5 +1,7 @@
 # Field test 01 · Cardboard
 
+[Read the current bodyweight-only proposal](NOMAD_PLAN.md) · Planning only. This proposal supersedes earlier experiments.
+
 **Question** — Can an unfamiliar deck feel surprising while giving a repeatable session? This is a beginner usability trial. A trained lifter may find it easy.
 
 ## 15 minutes · one patch of floor
@@ -7,13 +9,13 @@ Allow two minutes to march, practise squats and rehearse easy presses. Deal two 
 
 | Front | Reverse | Easier option |
 |---|---|---|
-| Knee press-up · 5 | Hands just outside shoulders. Keep knees, hips and head aligned. Lower chest under control, then press away. | Wall press if available |
+| Knee press-up · 5 | Hands just outside shoulders. Keep knees, hips and head aligned. Lower chest under control, then press away. | Shorter-range knee press |
 | Squat · 8 | Feet comfortable, sit down between hips, knees track toes. Stand tall. | Reduce depth |
 | Glute bridge · 8 | Lie on back with knees bent. Push through feet, lift hips without arching, lower slowly. | Smaller lift |
 | Prone W · 6 | Face down, arms in a W. Keep neck long. Gently lift elbows, pause, lower. | Keep arms supported |
 | Dead bug · 4 per side | Lie on back, knees over hips. Lower opposite arm and heel, keep trunk still, return and alternate. | Heel taps only |
 
-Prone W is shoulder control. The deck lacks a loaded pull. Trial band rows separately when kit is available.
+Prone W is shoulder control. The deck lacks a loaded pull.
 
 ## A legal deal
 1. Squat → knee press-up → bridge → prone W → dead bug
