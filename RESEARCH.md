@@ -1,10 +1,12 @@
 # Training research · initial evidence review
 
+[Read the current bodyweight-only proposal](NOMAD_PLAN.md) · Planning only. This proposal supersedes earlier experiments.
+
 Planning only. These studies inform design choices. None validates the Nomad deck itself.
 
 ## What to borrow
 
-[Jesse Pawlak’s deck demonstration](https://www.youtube.com/watch?v=HrqmgAuGd04) supplies the reveal mechanic. For Nomad, separate unpredictability from total work. A random rank should never determine how many difficult reps a beginner owes.
+Use custom exercise cards. Prescribe the work before shuffling.
 
 [Push-ups and low-load bench press](https://pubmed.ncbi.nlm.nih.gov/29541130/) produced similar gains in a small eight-week comparison in untrained men under matched conditions. That supports scalable pressing. It cannot predict strength maintenance for an experienced lifter on a short trip. Compare the same variation and clean reps at similar effort over time.
 
@@ -28,6 +30,6 @@ Planning only. These studies inform design choices. None validates the Nomad dec
 
 ## Next research pass before development
 - Compare weekly volume and recovery guidance for maintaining muscle versus conditioning. Separate trained adults from beginners.
-- Rank no-kit pulling options against a single band for load, portability and setup. Validate exercise instructions before release.
+- Review shoulder-control drills and describe the limits of floor-only pulling.
 - Compare ordinary, step-back and press-up burpees. Count pressing and jumping exposure even on surprise cards.
 - Test the same deck free-paced and timed on separate days. Record pauses, elapsed time, effort, next-day soreness and desire to repeat. A personal trial informs usability, not proof of muscle growth.
