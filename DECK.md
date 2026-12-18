@@ -1,6 +1,10 @@
 # Field test 01 · Cardboard
 
+[First build · GitHub #1](https://github.com/SamuelLeeman/NOMAD/issues/1) · [Codex handover](https://app.notion.com/p/43af16f2d24481e5a02dc7e53bbb7334?pvs=204) · [Manifesto](https://app.notion.com/p/43af16f2d2448156bc1ed349767ab7c5?pvs=204)
+
 [Read the current bodyweight-only proposal](NOMAD_PLAN.md) · Planning only. This proposal supersedes earlier experiments.
+
+This timed paper experiment is optional. Issue #1 uses the example sequence self-paced, without automatic timers.
 
 **Question** — Can an unfamiliar deck feel surprising while giving a repeatable session? This is a beginner usability trial. A trained lifter may find it easy.
 
