@@ -1,12 +1,14 @@
 # Start here · 18 December 2026
 
+[First build · GitHub #1](https://github.com/SamuelLeeman/NOMAD/issues/1) · [Codex handover](https://app.notion.com/p/43af16f2d24481e5a02dc7e53bbb7334?pvs=204) · [Manifesto](https://app.notion.com/p/43af16f2d2448156bc1ed349767ab7c5?pvs=204)
+
 [Read the current bodyweight-only proposal](NOMAD_PLAN.md) · Planning only. This proposal supersedes earlier experiments.
 
 Samuel is designing a personal mobile training system for trips with no gym or phone signal. Discovery only. No platform selected or field results yet.
 
 1. Read [the overview](README.md), [pilot](DECK.md) and [evidence](RESEARCH.md). Check [Notion](https://app.notion.com/p/43af16f2d24481478cdcc833948396df) for newer decisions. If unavailable, state that gap.
 2. Inspect the current tree, branches, issues and open PRs before coding. Preserve unrelated work. Use one small branch per change. Update this handover with what changed, checks run and next action.
-3. First action — run the paper pilot. Record elapsed time, swaps, confusion, effort and whether the reveal helped. Never manufacture a session. Then prototype one deck with plain cards.
+3. Implement issue #1 when asked in the development chat. Use DECK.md for the five movement descriptions and ten-card order only. Start self-paced, without the trial clock. Paper trials can run alongside the prototype. The issue defines acceptance. Keep later features out of this PR.
 
 ## Fixed intent
 One spot, bodyweight only, custom cards, technique on reverse, history and tailored progression. After installation, all instructions, sounds, timers, history and session generation must work in flight mode. Keep personal logs on device and out of Git.
