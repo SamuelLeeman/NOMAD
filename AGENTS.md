@@ -1,6 +1,6 @@
 # Working on Nomad
 
-For AI assistants and human contributors. Begin with [START_HERE.md](START_HERE.md) and [HANDOVER.md](HANDOVER.md).
+For AI assistants and human contributors. Begin with [START_HERE.md](START_HERE.md) and the [Notion delivery board](https://app.notion.com/p/43af16f2d244819f8713c09603a819f8?v=43af16f2d24481b18161000c575d128a). Read the relevant card’s latest checkpoint.
 
 ## Before editing
 1. Check the current request, issue, comments, working tree, branches and open PRs. Resume a matching branch where appropriate. Preserve unrelated work. Avoid duplicate implementation.
@@ -14,6 +14,6 @@ For AI assistants and human contributors. Begin with [START_HERE.md](START_HERE.
 
 ## Before handing off
 - Test the issue’s acceptance paths. Record exact commands, results, environment and outstanding physical-device checks. Distinguish emulation from hardware.
-- Update the branch’s HANDOVER.md, CHANGELOG.md for meaningful changes and README.md when setup changes. Keep START_HERE.md as navigation.
-- Push authorised work and leave a dated issue or draft PR checkpoint with branch, commit, remaining work and next action. If unable to push, explicitly identify local-only work and its location.
+- Update CHANGELOG.md for meaningful changes and README.md when setup changes. Keep START_HERE.md as navigation.
+- Push authorised work and leave a dated checkpoint on the Notion card with changes, branch, commit, unpushed edits, tests, blockers and next action. If Notion is unavailable, use the issue or PR and flag the pending sync. If unable to push, explicitly identify local-only work and its location.
 - Link the PR from Notion and move to Review when ready. Done requires merge and acceptance. If access is missing, record the pending update. No automatic sync. Do not merge or deploy unless requested.
