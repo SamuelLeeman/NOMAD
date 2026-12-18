@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nomad · Full body</title>
+<link rel="stylesheet" href="deck.css">
 <style>
 *{box-sizing:border-box}
 body{margin:auto;padding:0 16px 32px;max-width:990px;background:radial-gradient(ellipse at top,#25453b,#10251f 85%) fixed;color:#fff6df;font:1rem/1.45 system-ui,sans-serif}
@@ -79,7 +80,8 @@ function summary({results,date}){
  return `<p>${new Date(date).toLocaleString()}</p><b>${done} completed · ${results.length-done} skipped · ${10-results.length} unattempted</b>
  <details><summary>Review cards</summary><ol>${results.map((n,i)=>`<li>${label(i)} — ${n===null?'Skipped':Number(n)+' reps'}</li>`).join('')}</ol></details>`
 }
-function render(focus=true){
+function render(focus=true, action){
+ const old=main.querySelector(".board")
  const {active,history}=data
  nav.innerHTML=active?button(page==='paused'?'resume':'pause',page==='paused'?'Resume':'Pause'):button(page==='history'?'home':'history',page==='history'?'Back':'History')
  if(page==='home'){
@@ -101,16 +103,19 @@ function render(focus=true){
  main.innerHTML=`<article><small>${position}</small><h1>Paused</h1>Take a rest. Up next — ${name}</article>${primary('resume','Resume workout')}${button('finish','Finish early','link')}`
  }else{
  const back=page==='technique'
- main.innerHTML=`<article><small class="row"><span>${position}</span>Round ${i<5?1:2} / 2</small>
- <progress aria-label="Cards logged" max="10" value="${i}"></progress>
+ main.innerHTML=`<article class="board ${back?'reverse':''}"><div class="ink">
+ <div><small class="row"><span>${position}</span>Round ${i<5?1:2} / 2</small>
+ <progress aria-label="Cards logged" max="10" value="${i}"></progress></div>
  <h1>${name}</h1>
- ${back?`<p>${cue}</p><hr><p><b>Easier option</b><br>${easier}</p>`:
+ ${back?`<div><p>${cue}</p><hr><p><b>Easier option</b><br>${easier}</p></div>`:
  `<div class="dose"><label><input type="number" inputmode="numeric" required min="1" max="999" value="${Number(edited??target)}"> reps${name==='Dead bug'?' per side':''}</label></div>`}
- ${button(back?'resume':'technique',back?'↶ Back to reps':'↻ Technique')}</article>
+ <div class="row"><span class="stamp"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M0 27 15 2l7 12 5-8 13 21h-7l-6-10-6 10h-7l5-8-4-6-8 14Z"/></svg>NOMAD</span>
+ ${button(back?'resume':'technique',back?'↶ Back to reps':'↻ Technique')}</div></div></article>
  ${back?'':primary('done',i===9?'Done & finish ✓':'Done ✓')}
  <div class="row">${i?button('undo','Undo','link'):''}${button('finish','Finish early','link')}${back?'':button('skip',i===9?'Skip & finish':'Skip','link')}</div>`
  }
  }
+ window.showCard?.(old, action)
  if(focus){
  const title=main.querySelector('h1')
  title.tabIndex=-1
@@ -126,10 +131,10 @@ function finish(){
 document.addEventListener('click',event=>{
  const action=event.target.dataset.action
  if(!action||event.detail>1)return
- const input=main.querySelector('input')
+ const input=main.querySelector(".ink:not(.ghost) input")
  if(input)edited=input.value || undefined
  const now=performance.now()
- if(['done','skip','undo','finish'].includes(action)){
+ if(['done','skip'].includes(action)){
  if(now<guard)return
  guard=now+400
  }
@@ -154,8 +159,9 @@ document.addEventListener('click',event=>{
  default:page=action
  }
  save()
- render()
+ render(true,action)
 })
 render(false)
 </script>
+<script src="deck.min.js"></script>
 </html>

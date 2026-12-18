@@ -4,6 +4,8 @@ Record meaningful changes under Unreleased in the same PR. Move them to a dated 
 
 ## Unreleased
 
+- Added the [Level 1 cardboard deck](https://github.com/SamuelLeeman/NOMAD/issues/3) with a Blender model, animated deal, flip and discard, reduced motion, a flat fallback and a standalone HTML export.
+
 - Added the [#1 browser preview](https://github.com/SamuelLeeman/NOMAD/issues/1) with ten self-paced cards, technique, editable reps, undo, skip, pause, early finish, refresh recovery and local history.
 
 ### 2026-12-18 · Project setup
