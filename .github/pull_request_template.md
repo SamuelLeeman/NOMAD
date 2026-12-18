@@ -9,7 +9,7 @@ What changed and why?
 - [ ] Screenshots or fixtures contain no personal data
 
 ## Handover
-- [ ] HANDOVER.md updated with branch, blockers and next action
+- [ ] Notion work card or fallback GitHub issue updated with branch, blockers and next action
 - [ ] CHANGELOG.md and setup instructions updated where relevant
 - [ ] Notion card linked and stage updated, or pending sync recorded
 
