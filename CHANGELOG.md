@@ -4,6 +4,8 @@ Record meaningful changes under Unreleased in the same PR. Move them to a dated 
 
 ## Unreleased
 
+- Added the [#1 browser preview](https://github.com/SamuelLeeman/NOMAD/issues/1) with ten self-paced cards, technique, editable reps, undo, skip, pause, early finish, refresh recovery and local history.
+
 ### 2026-12-18 · Project setup
 
 - Defined the offline, one-spot, bodyweight-only brief and a sample ten-card session.

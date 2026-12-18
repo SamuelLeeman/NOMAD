@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nomad · Full body</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 16px 32px;max-width:990px;background:radial-gradient(ellipse at top,#25453b,#10251f 85%) fixed;color:#fff6df;font:1rem/1.45 system-ui,sans-serif}
+header,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header{padding:18px 0;border-bottom:1px solid #ffffff30}
+strong{font:bold 1.35rem Arial;letter-spacing:.12em}
+strong svg{vertical-align:middle;margin-right:8px}
+main,aside{max-width:450px;margin:clamp(20px,5vh,64px) auto 0}
+article{background:#deb681;color:#23251b;border-radius:16px;padding:clamp(18px,5vw,32px);position:relative;isolation:isolate;box-shadow:0 10px 25px #07150f66,inset 0 0 34px #92490630;overflow-wrap:anywhere}
+article:before{content:"";position:absolute;inset:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.56' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.55' d='M0 0h150v150H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;z-index:-1}
+small{font:bold .8rem/1.5 monospace;text-transform:uppercase;letter-spacing:.09em}
+h1{font:1000 clamp(2rem,10vw,3.5rem)/1 system-ui;letter-spacing:-.055em;margin:18px 0 10px;text-transform:uppercase}
+.land{width:100%;display:block;margin:14px auto 0}
+p{margin:12px 0}
+hr{border:none;border-top:1px solid currentColor;opacity:.42;margin:16px 0}
+button,input{color:inherit;background:transparent;font:inherit;font-weight:650;padding:10px;border:1px solid;border-radius:10px;min-height:46px;cursor:pointer;max-width:100%}
+button:hover{background:#ffffff21}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+h1:focus{outline:none}
+.primary{width:100%;background:#ff874c;color:#18241e;border:none;font-size:1.15rem;padding:15px;margin:18px 0 10px}
+.primary:hover{background:#ffab78}
+.link{border:none;text-decoration:underline;text-underline-offset:4px}
+.center{text-align:center}
+.muted{color:#c3d3c9;font-size:.92rem}
+.dose{font-size:1.35rem;font-weight:bold;margin:26px 0}
+input{width:4em;text-align:center;background:#fff3}
+progress{display:block;width:100%;height:8px;accent-color:#ff874c;margin:10px 0 20px}
+aside{color:#ffe3a4}
+aside:empty{display:none}
+details{margin:15px 0}
+summary{cursor:pointer}
+</style>
+<header><strong><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path fill="#ff874c" d="M0 27 15 2l7 12 5-8 13 21h-7l-6-10-6 10h-7l5-8-4-6-8 14Z"/></svg>NOMAD</strong><div id="nav"></div></header>
+<aside role="alert"></aside>
+<main></main>
+<template>
+<svg class="land" viewBox="0 0 400 145" aria-hidden="true">
+<circle cx="289" cy="57" r="47" fill="#cf5023"/>
+<path fill="#956c45" d="M0 91 49 61 72 69 116 39 225 86 275 65 308 75 353 39 400 65V140H0"/>
+<path fill="#374437" d="M0 120 91 74 109 72 161 16 183 37 192 33 250 91 281 97 349 74 400 98V145H0"/>
+<path fill="#e4c28f" d="M66 97 111 73 161 16 144 57 161 45 114 96 133 65ZM161 16 184 39 192 33 244 87 192 46 198 59 176 40 182 61Z"/>
+<path fill="#192e27" d="M0 89Q75 108 152 119T400 84V145H0"/>
+<path fill="#cba574" d="M224 105Q313 109 233 120T230 145H168Q135 129 221 119T224 105"/>
+<defs><path id="fir" d="M0 0-7 21-3 19-11 35-6 33-15 51H15L6 33 11 35 3 19 7 21Z" fill="#192e27"/></defs>
+<use href="#fir" x="24" y="54"/><use href="#fir" x="48" y="68"/><use href="#fir" x="345" y="57"/><use href="#fir" x="373" y="41"/>
+</svg>
+</template>
+<script>
+const moves=[
+ ['Squat',8,'Feet comfortable, sit down between hips, knees track toes. Stand tall.','Reduce depth'],
+ ['Knee press-up',5,'Hands just outside shoulders. Keep knees, hips and head aligned. Lower chest under control, then press away.','Shorter-range knee press'],
+ ['Glute bridge',8,'Lie on back with knees bent. Push through feet, lift hips without arching, lower slowly.','Smaller lift'],
+ ['Prone W',6,'Face down, arms in a W. Keep neck long. Gently lift elbows, pause, lower.','Keep arms supported'],
+ ['Dead bug',4,'Lie on back, knees over hips. Lower opposite arm and heel, keep trunk still, return and alternate.','Heel taps only']
+]
+const deck=[0,1,2,3,4,1,0,3,2,4].map(i=>moves[i])
+const main=document.querySelector('main'), nav=document.querySelector('#nav')
+const key='nomad.v1'
+let data={history:[],active:null}
+function warn(){
+ document.querySelector('aside').textContent='Local saving unavailable. Changes may be lost on refresh.'
+}
+try{data=JSON.parse(localStorage.getItem(key)) ?? data}catch{warn()}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{warn()}
+}
+let page=data.active?'paused':'home', edited, guard=0
+const button=(action,label,style='')=>`<button data-action="${action}" class="${style}">${label}</button>`
+const primary=(action,label)=>button(action,label,'primary')
+const label=i=>deck[i][0]+(deck[i][0]==='Dead bug'?' (per side)':'')
+function summary({results,date}){
+ const done=results.filter(Boolean).length
+ return `<p>${new Date(date).toLocaleString()}</p><b>${done} completed · ${results.length-done} skipped · ${10-results.length} unattempted</b>
+ <details><summary>Review cards</summary><ol>${results.map((n,i)=>`<li>${label(i)} — ${n===null?'Skipped':Number(n)+' reps'}</li>`).join('')}</ol></details>`
+}
+function render(focus=true){
+ const {active,history}=data
+ nav.innerHTML=active?button(page==='paused'?'resume':'pause',page==='paused'?'Resume':'Pause'):button(page==='history'?'home':'history',page==='history'?'Back':'History')
+ if(page==='home'){
+ main.innerHTML=`<article><small class="row"><span>Field deck / 01</span>≈ 15 min</small>
+ <h1>Full body</h1><b>10 cards · 2 rounds · Self-paced</b>
+ ${document.querySelector('template').innerHTML}
+ <p><b>Warm up for 2 minutes</b><br>March in place, practise squats and try easy presses. Rest whenever you need to. Stop if anything hurts.</p>
+ <hr>Prone W trains shoulder control. This deck has no loaded pull.</article>
+ ${primary('start','Start workout →')}<div class="center muted">One spot · No equipment</div>`
+ }else if(page==='history'||page==='finished'){
+ main.innerHTML=`<article><small>On this browser</small><h1>${page==='history'?'History':'Finished'}</h1>
+ ${history.slice(0,page==='history'?history.length:1).map(summary).join('<hr>')||'No sessions yet.'}</article>
+ ${page==='finished'?primary('home','Back to start'):button('reset','Reset demo data','link')}`
+ }else{
+ const i=active.length
+ const [name,target,cue,easier]=deck[i]
+ const position=`Card ${i+1} of 10`
+ if(page==='paused'){
+ main.innerHTML=`<article><small>${position}</small><h1>Paused</h1>Take a rest. Up next — ${name}</article>${primary('resume','Resume workout')}${button('finish','Finish early','link')}`
+ }else{
+ const back=page==='technique'
+ main.innerHTML=`<article><small class="row"><span>${position}</span>Round ${i<5?1:2} / 2</small>
+ <progress aria-label="Cards logged" max="10" value="${i}"></progress>
+ <h1>${name}</h1>
+ ${back?`<p>${cue}</p><hr><p><b>Easier option</b><br>${easier}</p>`:
+ `<div class="dose"><label><input type="number" inputmode="numeric" required min="1" max="999" value="${Number(edited??target)}"> reps${name==='Dead bug'?' per side':''}</label></div>`}
+ ${button(back?'resume':'technique',back?'↶ Back to reps':'↻ Technique')}</article>
+ ${back?'':primary('done',i===9?'Done & finish ✓':'Done ✓')}
+ <div class="row">${i?button('undo','Undo','link'):''}${button('finish','Finish early','link')}${back?'':button('skip',i===9?'Skip & finish':'Skip','link')}</div>`
+ }
+ }
+ if(focus){
+ const title=main.querySelector('h1')
+ title.tabIndex=-1
+ title.focus({preventScroll:true})
+ window.scrollTo(0,0)
+ }
+}
+function finish(){
+ data.history.unshift({date:Date.now(),results:data.active})
+ data.active=null
+ page='finished'
+}
+document.addEventListener('click',event=>{
+ const action=event.target.dataset.action
+ if(!action||event.detail>1)return
+ const input=main.querySelector('input')
+ if(input)edited=input.value || undefined
+ const now=performance.now()
+ if(['done','skip','undo','finish'].includes(action)){
+ if(now<guard)return
+ guard=now+400
+ }
+ switch(action){
+ case 'start':data.active=[];edited=undefined;page='card';break
+ case 'pause':page='paused';break
+ case 'resume':page='card';break
+ case 'undo':edited=data.active.pop()??undefined;page='card';break
+ case 'done':
+ case 'skip':
+ if(action==='done'&&!input.reportValidity())return
+ data.active.push(action==='skip'?null:Number(edited))
+ edited=undefined
+ if(data.active.length===10)finish()
+ break
+ case 'finish':
+ if(!confirm('Finish now? Remaining cards will count as unattempted.'))return
+ finish();break
+ case 'reset':
+ if(!confirm('Erase all Nomad sessions in this browser?'))return
+ data.history=[];break
+ default:page=action
+ }
+ save()
+ render()
+})
+render(false)
+</script>
+</html>
